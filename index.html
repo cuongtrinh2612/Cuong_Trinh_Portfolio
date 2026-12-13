@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cuong Trinh — RMIT Logistics and Supply Chain Management student portfolio, featuring network optimisation, warehouse operations, digital transformation and process improvement projects.">
+  <title>Cuong Trinh | Logistics & Supply Chain</title>
+  <style>
+    :root {
+      --ink: #17213b;
+      --ink-2: #222e4d;
+      --paper: #f5f3ed;
+      --white: #fffefa;
+      --orange: #f2b632;
+      --teal: #55c5bb;
+      --muted: #697187;
+      --line: rgba(23,33,59,.14);
+      --shadow: 0 18px 50px rgba(23,33,59,.10);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 44px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; background: rgba(245,243,237,.92);
+      backdrop-filter: blur(14px); border-bottom: 1px solid var(--line);
+    }
+    .nav { height: 74px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { font-weight: 850; letter-spacing: -.04em; font-size: 1.08rem; }
+    .brand span { color: #b77b00; }
+    .navlinks { display:flex; gap:25px; align-items:center; font-size:.88rem; color:#4f5870; }
+    .navlinks a:hover, .navlinks a:focus { color: var(--ink); }
+    .nav-cta { padding:10px 16px; border-radius:999px; background:var(--ink); color:white; font-weight:700; }
+    .menu-btn { display:none; border:0; background:transparent; color:var(--ink); font-size:1.5rem; cursor:pointer; }
+    .hero { background:var(--ink); color:white; overflow:hidden; position:relative; }
+    .hero:before, .hero:after { content:""; position:absolute; border:1px solid rgba(85,197,187,.35); border-radius:50%; width:580px; height:580px; pointer-events:none; }
+    .hero:before { right:-230px; top:-300px; }
+    .hero:after { right:-90px; bottom:-510px; border-color:rgba(242,182,50,.38); }
+    .hero-inner { min-height:610px; display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:center; padding:78px 0 86px; position:relative; z-index:1; }
+    .eyebrow { text-transform:uppercase; letter-spacing:.17em; font-size:.72rem; font-weight:800; color:var(--teal); }
+    h1 { font-size:clamp(3.4rem, 7vw, 6.3rem); line-height:.98; letter-spacing:-.075em; margin:20px 0 22px; max-width:760px; }
+    h1 em { color:var(--orange); font-style:normal; }
+    .hero-lead { font-size:1.14rem; color:#d8deeb; max-width:610px; line-height:1.75; }
+    .hero-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:32px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:13px 19px; border-radius:999px; font-weight:750; font-size:.9rem; transition:.2s ease; }
+    .btn-primary { background:var(--orange); color:var(--ink); }
+    .btn-secondary { border:1px solid rgba(255,255,255,.35); color:white; }
+    .btn:hover { transform:translateY(-2px); }
+    .hero-panel { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); border-radius:26px; padding:28px; box-shadow:0 24px 70px rgba(0,0,0,.15); }
+    .panel-label { color:#aeb9d0; font-size:.72rem; text-transform:uppercase; letter-spacing:.15em; font-weight:800; }
+    .focus-item { display:flex; align-items:flex-start; gap:14px; padding:19px 0; border-bottom:1px solid rgba(255,255,255,.13); }
+    .focus-item:last-child { border:0; padding-bottom:0; }
+    .focus-icon { width:38px; height:38px; display:grid; place-items:center; flex:none; border-radius:12px; background:rgba(85,197,187,.14); color:var(--teal); font-weight:900; }
+    .focus-item strong { display:block; margin-bottom:3px; }
+    .focus-item small { color:#b9c2d5; font-size:.85rem; }
+    section { padding:94px 0; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:28px; margin-bottom:42px; }
+    .kicker { color:#a36d00; text-transform:uppercase; letter-spacing:.16em; font-size:.72rem; font-weight:850; }
+    h2 { font-size:clamp(2.1rem, 4vw, 3.3rem); letter-spacing:-.06em; line-height:1.05; margin:10px 0 0; }
+    .section-intro { max-width:480px; color:var(--muted); margin:0; }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+    .paper-card { background:var(--white); border:1px solid var(--line); border-radius:var(--radius); padding:30px; box-shadow:var(--shadow); }
+    .paper-card p { color:#596176; margin:0 0 14px; }
+    .paper-card p:last-child { margin-bottom:0; }
+    .stat-row { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:22px; }
+    .stat { background:#f0eee7; border-radius:16px; padding:16px; }
+    .stat strong { display:block; font-size:1.5rem; letter-spacing:-.05em; }
+    .stat span { color:var(--muted); font-size:.76rem; }
+    .quote-card { background:var(--orange); border-radius:var(--radius); padding:30px; display:flex; flex-direction:column; justify-content:space-between; min-height:100%; }
+    .quote-card blockquote { font-size:1.75rem; line-height:1.25; letter-spacing:-.045em; font-weight:800; margin:0; }
+    .quote-card small { margin-top:26px; font-weight:750; color:#55400e; }
+    .education { background:#eae8e0; }
+    .edu-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .edu-card { padding:27px; background:var(--white); border-radius:20px; border:1px solid var(--line); }
+    .edu-card .date { color:#a36d00; font-size:.75rem; font-weight:850; letter-spacing:.12em; text-transform:uppercase; }
+    .edu-card h3 { margin:10px 0 6px; font-size:1.25rem; letter-spacing:-.03em; }
+    .edu-card p { margin:0; color:var(--muted); }
+    .project-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+    .project { background:var(--white); border:1px solid var(--line); border-radius:22px; overflow:hidden; box-shadow:var(--shadow); display:flex; flex-direction:column; }
+    .project-top { min-height:170px; padding:25px; color:white; position:relative; overflow:hidden; display:flex; justify-content:space-between; align-items:flex-start; }
+    .project-top:after { content:""; position:absolute; width:220px; height:220px; border:1px solid rgba(255,255,255,.22); border-radius:50%; right:-60px; bottom:-140px; }
+    .project:nth-child(1) .project-top { background:#246e70; }
+    .project:nth-child(2) .project-top { background:#b84b36; }
+    .project:nth-child(3) .project-top { background:#263654; }
+    .project:nth-child(4) .project-top { background:#a87313; }
+    .project-no { font-size:.76rem; letter-spacing:.15em; font-weight:850; opacity:.8; }
+    .project-symbol { font-size:2.5rem; opacity:.95; }
+    .project-body { padding:25px; display:flex; flex-direction:column; flex:1; }
+    .project-type { color:#a36d00; font-size:.7rem; letter-spacing:.13em; font-weight:850; text-transform:uppercase; }
+    .project h3 { font-size:1.45rem; letter-spacing:-.045em; margin:8px 0 10px; }
+    .project p { color:var(--muted); margin:0 0 16px; }
+    .project ul { padding-left:19px; margin:0 0 20px; color:#4e586e; font-size:.9rem; }
+    .project li { margin:5px 0; }
+    .project-link { margin-top:16px !important; font-size:.88rem; font-weight:750; }
+    .project-link a { color:#246e70; text-decoration:underline; text-underline-offset:3px; }
+    .tags { display:flex; flex-wrap:wrap; gap:7px; margin-top:auto; }
+    .tag { font-size:.72rem; background:#efeee8; color:#4f5870; border-radius:999px; padding:6px 10px; font-weight:700; }
+    .note { margin-top:24px; padding:16px 19px; border-left:3px solid var(--orange); background:#f7f1df; color:#64552e; border-radius:0 12px 12px 0; font-size:.86rem; }
+    .capabilities { background:var(--ink); color:white; }
+    .capabilities .section-intro { color:#bac3d5; }
+    .cap-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; }
+    .cap { border:1px solid rgba(255,255,255,.15); border-radius:18px; padding:23px; background:rgba(255,255,255,.045); }
+    .cap .num { color:var(--teal); font-size:.75rem; font-weight:850; letter-spacing:.13em; }
+    .cap h3 { margin:12px 0 8px; font-size:1.1rem; }
+    .cap p { margin:0; color:#b9c2d5; font-size:.88rem; }
+    .cap .fw { display:inline-block; margin-top:14px; padding:4px 10px; border:1px solid rgba(85,197,187,.5); border-radius:999px; color:var(--teal); font-size:.7rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
+    .development-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .development-card { border-radius:20px; padding:27px; background:var(--white); border:1px solid var(--line); }
+    .development-card h3 { margin:0 0 12px; letter-spacing:-.03em; }
+    .development-card p, .development-card li { color:var(--muted); }
+    .development-card ul { padding-left:20px; margin-bottom:0; }
+    .contact { background:#eae8e0; }
+    .contact-panel { background:var(--ink); color:white; border-radius:26px; padding:42px; display:flex; justify-content:space-between; align-items:center; gap:28px; }
+    .contact-panel h2 { max-width:600px; }
+    .contact-panel p { color:#bac3d5; max-width:560px; }
+    .contact-links { display:flex; flex-direction:column; gap:10px; min-width:180px; }
+    .contact-links a { padding:11px 15px; border:1px solid rgba(255,255,255,.25); border-radius:999px; text-align:center; font-weight:700; font-size:.85rem; }
+    footer { padding:25px 0; color:#737b8d; font-size:.8rem; }
+    .footer-inner { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+    .reveal { opacity:0; transform:translateY(18px); transition:opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity:1; transform:none; }
+    @media (max-width:800px) {
+      .navlinks { display:none; position:absolute; top:74px; left:0; right:0; padding:20px 24px 25px; background:var(--paper); border-bottom:1px solid var(--line); flex-direction:column; align-items:stretch; gap:16px; }
+      .navlinks.open { display:flex; }
+      .menu-btn { display:block; }
+      .hero-inner { grid-template-columns:1fr; padding:70px 0; min-height:auto; }
+      .hero-panel { max-width:560px; }
+      .section-head { display:block; }
+      .section-intro { margin-top:18px; }
+      .about-grid, .edu-grid, .project-grid, .development-grid { grid-template-columns:1fr; }
+      .cap-grid { grid-template-columns:1fr 1fr; }
+      .contact-panel { display:block; padding:32px; }
+      .contact-links { margin-top:25px; }
+    }
+    @media (max-width:520px) {
+      .wrap { width:min(100% - 30px, 1120px); }
+      .nav { height:66px; }
+      .navlinks { top:66px; }
+      .hero-inner { padding:58px 0; }
+      h1 { font-size:3.35rem; }
+      section { padding:70px 0; }
+      .paper-card, .quote-card { padding:23px; }
+      .stat-row { grid-template-columns:1fr; }
+      .cap-grid { grid-template-columns:1fr; }
+      .contact-panel { padding:25px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior:auto; }
+      *, *:before, *:after { transition:none !important; animation:none !important; }
+      .reveal { opacity:1; transform:none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#home">CUONG <span>TRINH.</span></a>
+      <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#education">Education</a><a href="#projects">Projects</a>
+        <a href="#capabilities">Capabilities</a><a href="#development">Development</a><a class="nav-cta" href="#contact">Contact</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-inner">
+        <div>
+          <div class="eyebrow">Logistics · Supply Chain · Operations Improvement</div>
+          <h1>Moving ideas<br>into <em>better</em><br>operations.</h1>
+          <p class="hero-lead">I’m Cuong Trinh, a Bachelor of Business student majoring in Logistics and Supply Chain Management at RMIT University Vietnam (2023–2027). I’m interested in transportation, warehouse operations and supply chain technology. Through academic projects, I have developed experience in operational analysis, Excel-based optimisation and evaluating digital solutions. I’m now seeking an opportunity to apply this foundation in a practical logistics or supply chain environment.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">Explore my projects ↘</a>
+            <a class="btn btn-secondary" href="#about">More about me</a>
+          </div>
+        </div>
+        <aside class="hero-panel" aria-label="Professional interests">
+          <div class="panel-label">Areas of interest</div>
+          <div class="focus-item"><div class="focus-icon">01</div><div><strong>Transportation & logistics</strong><small>How goods, people and information move through networks.</small></div></div>
+          <div class="focus-item"><div class="focus-icon">02</div><div><strong>Operations improvement</strong><small>Identifying process inefficiencies and improving workflow.</small></div></div>
+          <div class="focus-item"><div class="focus-icon">03</div><div><strong>Supply chain technology</strong><small>Exploring how digital tools support visibility and coordination.</small></div></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">01 / About me</div><h2>Curious about how<br>systems work.</h2></div>
+          <p class="section-intro">A developing professional identity built through academic projects, collaboration and a growing interest in practical supply chain challenges.</p>
+        </div>
+        <div class="about-grid">
+          <div class="paper-card reveal">
+            <p>I am completing a Bachelor of Business at RMIT University Vietnam, majoring in Logistics and Supply Chain Management. My academic work has covered supply chain network design, warehouse operations, digital transformation and process improvement.</p>
+            <p>I am particularly interested in understanding how operational decisions affect cost, capacity, service performance and resilience. I enjoy working through a problem, organising evidence and comparing possible improvements rather than assuming that technology alone will solve an operational issue.</p>
+            <p>My next step is to gain practical experience in transport, warehousing or supply chain operations. I also want to strengthen my workplace communication, job-search capability and confidence in applying analytical tools to real operational data.</p>
+            <div class="stat-row">
+              <div class="stat"><strong>3</strong><span>Projects with public work samples</span></div>
+              <div class="stat"><strong>3</strong><span>Core areas of interest</span></div>
+              <div class="stat"><strong>2027</strong><span>Expected graduation year</span></div>
+            </div>
+          </div>
+          <div class="quote-card reveal">
+            <blockquote>“Good operations depend on understanding the whole process, not just one task.”</blockquote>
+            <small>The perspective I bring to logistics and operational problem-solving.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="education" id="education">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">02 / Education</div><h2>Building a foundation<br>in supply chains.</h2></div>
+          <p class="section-intro">My studies have provided a foundation in the movement of goods, operational decision-making and the role of technology in supply chain systems.</p>
+        </div>
+        <div class="edu-grid">
+          <article class="edu-card reveal">
+            <div class="date">University education</div>
+            <h3>RMIT University</h3>
+            <p>Bachelor of Business<br>Major: Logistics and Supply Chain Management<br>2023–2027</p>
+          </article>
+          <article class="edu-card reveal">
+            <div class="date">Relevant study areas</div>
+            <h3>Operations, logistics & technology</h3>
+            <p>Academic work has included supply chain network design and optimisation, warehouse operations, digital transformation, transportation planning and process improvement.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">03 / Selected work</div><h2>Projects that show<br>how I think.</h2></div>
+          <p class="section-intro">A selection of academic projects that demonstrate different ways I have approached operational and supply chain challenges.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project reveal">
+            <div class="project-top"><span class="project-no">PROJECT 01</span><span class="project-symbol">⌖</span></div>
+            <div class="project-body">
+              <div class="project-type">Supply chain network design & optimisation</div>
+              <h3>OceanLink Global Logistics</h3>
+              <p>Developed an Excel-based optimisation model to examine warehouse network configuration, capacity allocation and transportation costs across eight international customer regions.</p>
+              <ul><li>Used Excel Solver to analyse warehouse location and capacity decisions.</li><li>Conducted demand forecasting and capacity analysis for 2026–2028, identifying potential future capacity shortages.</li><li>Compared centralised, regional and global distribution strategies, including scenarios involving maritime disruption.</li><li>Prepared evidence-based recommendations balancing logistics cost, flexibility and resilience.</li></ul>
+              <div class="tags"><span class="tag">Excel Solver</span><span class="tag">Network design</span><span class="tag">Sensitivity analysis</span></div>
+              <p class="project-link"><a href="https://github.com/cuongtrinh2612/OceanLink-Supply-Chain-Network-Optimization" target="_blank" rel="noopener">View project on GitHub ↗</a></p>
+            </div>
+          </article>
+          <article class="project reveal">
+            <div class="project-top"><span class="project-no">PROJECT 02</span><span class="project-symbol">⌁</span></div>
+            <div class="project-body">
+              <div class="project-type">Supply chain digital transformation</div>
+              <h3>Hai Ha Seafood</h3>
+              <p>Analysed operational and digitalisation gaps across seafood processing, warehousing and cold-chain activities, then proposed a phased transformation approach.</p>
+              <ul><li>Evaluated how ERP/WMS, IoT-enabled weighing and temperature monitoring could improve operational visibility and traceability.</li><li>Considered AI, computer vision and automation applications for quality control and process efficiency.</li><li>Developed an implementation plan that considered technology adoption, workforce training and process improvement.</li></ul>
+              <div class="tags"><span class="tag">Digital transformation</span><span class="tag">Cold chain</span><span class="tag">Technology evaluation</span></div>
+              <p class="project-link"><a href="https://github.com/cuongtrinh2612/Hai-Ha-Digital-Transformation-Plan" target="_blank" rel="noopener">View project on GitHub ↗</a></p>
+            </div>
+          </article>
+          <article class="project reveal">
+            <div class="project-top"><span class="project-no">PROJECT 03</span><span class="project-symbol">▦</span></div>
+            <div class="project-body">
+              <div class="project-type">Warehouse operations & process improvement</div>
+              <h3>15,000 m² Rice Warehouse Design</h3>
+              <p>Designed a conceptual rice warehouse for Vietnam’s Southern Key Economic Region, considering location suitability, facility layout and end-to-end material flow.</p>
+              <ul><li>Compared potential locations using accessibility, workforce availability, facility quality, expansion potential and cost.</li><li>Developed a U-shaped layout and operational flow from receiving and quality control through storage, picking, packing and dispatch.</li><li>Applied ABC–XYZ inventory classification and considered WMS, RFID and AI-supported inspection to improve inventory visibility and control.</li></ul>
+              <div class="tags"><span class="tag">Warehouse layout</span><span class="tag">ABC–XYZ</span><span class="tag">WMS & RFID</span></div>
+              <p class="project-link"><a href="https://github.com/cuongtrinh2612/Warehouse-Operation-Improvement" target="_blank" rel="noopener">View project on GitHub ↗</a></p>
+            </div>
+          </article>
+          <article class="project reveal">
+            <div class="project-top"><span class="project-no">PROJECT 04</span><span class="project-symbol">↗</span></div>
+            <div class="project-body">
+              <div class="project-type">Operations management</div>
+              <h3>TraInMind</h3>
+              <p>Evaluated a smoothie outlet’s preparation process to identify operational bottlenecks and opportunities to reduce unnecessary movement and waiting.</p>
+              <ul><li>Identified approximately 18 metres of unnecessary movement in the preparation workflow.</li><li>Compared lead times: around 9 minutes for the Healthy Series versus 4 minutes for the standard range.</li><li>Considered lean layout, 5S, inventory visibility and digital recipe support as improvement options.</li></ul>
+              <div class="tags"><span class="tag">Process analysis</span><span class="tag">Lean operations</span><span class="tag">Workflow</span></div>
+            </div>
+          </article>
+        </div>
+        <div class="note">These are academic projects, some completed in groups. Descriptions summarise the overall project scope.</div>
+      </div>
+    </section>
+
+    <section class="capabilities" id="capabilities">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">04 / Skills & capabilities</div><h2>Capabilities, backed<br>by evidence.</h2></div>
+          <p class="section-intro">These are developing strengths, drawn from my academic projects and mapped to the RMIT Graduate Capability Framework.</p>
+        </div>
+        <div class="cap-grid">
+          <article class="cap reveal"><div class="num">CAPABILITY 01</div><h3>Analytical thinking</h3><p>Applied Excel Solver, forecasting, capacity analysis and scenario comparison in the OceanLink network design project. This demonstrates an ability to structure a logistics problem and assess alternatives using quantitative evidence.</p><span class="fw">RMIT framework: Expert</span></article>
+          <article class="cap reveal"><div class="num">CAPABILITY 02</div><h3>Research & critical thinking</h3><p>Evaluated operational gaps and compared technology options in the Hai Ha Seafood project. The work required considering whether proposed systems addressed the actual process problem.</p><span class="fw">RMIT framework: Critically Engaged</span></article>
+          <article class="cap reveal"><div class="num">CAPABILITY 03</div><h3>Communication</h3><p>Structured project findings into written analyses and recommendations. I am continuing to improve how I explain technical and operational ideas clearly to different audiences.</p><span class="fw">RMIT framework: Connected</span></article>
+          <article class="cap reveal"><div class="num">CAPABILITY 04</div><h3>Adaptability & self-directed learning</h3><p>Worked across different supply chain contexts, from international network design to seafood cold chains and warehouse operations, while independently developing knowledge relevant to each case.</p><span class="fw">RMIT framework: Adaptive</span></article>
+          <article class="cap reveal"><div class="num">CAPABILITY 05</div><h3>Digital and technical awareness</h3><p>Used Microsoft Excel Solver and explored WMS, ERP, IoT, RFID, AI and computer vision applications. My current technical foundation is strongest in Excel-based analysis and conceptual technology evaluation.</p><span class="fw">RMIT framework: Digitally Adept</span></article>
+          <article class="cap reveal"><div class="num">CAPABILITY 06</div><h3>Empathy & collaboration</h3><p>I value understanding the people affected by operational decisions, including warehouse employees and frontline workers. I aim to consider workforce training and practical adoption alongside technical benefits.</p><span class="fw">RMIT framework: Connected</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="development">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">05 / Professional development</div><h2>Learning beyond<br>the classroom.</h2></div>
+          <p class="section-intro">Professional development is an ongoing process. My next step is to strengthen the connection between academic capability and workplace performance.</p>
+        </div>
+        <div class="development-grid">
+          <article class="development-card reveal">
+            <h3>Current development priorities</h3>
+            <ul><li><strong>Workplace experience:</strong> secure an internship or entry-level opportunity in transport, warehousing or supply chain operations to understand how decisions are made in a live operating environment.</li><li><strong>Job hunting:</strong> improve CV targeting, application quality and interview preparation. My Career Ready self-assessment identified job hunting as an area requiring further development.</li><li><strong>Workplace skills:</strong> practise concise business communication, professional presentation and collaboration through university and industry-facing activities.</li><li><strong>Technical capability:</strong> deepen Excel skills and build practical familiarity with data visualisation and operational systems used in logistics.</li></ul>
+          </article>
+          <article class="development-card reveal">
+            <h3>Next steps and intended outcomes</h3>
+            <ul><li><strong>Next 3 months:</strong> tailor my CV to selected internship roles, prepare examples of project-based problem-solving and practise interview responses.</li><li><strong>Next 6–12 months:</strong> pursue practical industry experience and seek feedback from supervisors or colleagues on communication, accuracy and reliability.</li><li><strong>Next 1–3 years:</strong> build experience in transport, warehouse or supply chain analysis and develop stronger capability in data analysis and operational decision support.</li><li><strong>Longer-term direction:</strong> work towards a transport or supply chain analyst pathway, while remaining open to logistics roles in tour and live-event operations.</li></ul>
+          </article>
+        </div>
+        <div class="note"><strong>Development mindset:</strong> My goal is not to present these capabilities as fully developed. I see them as a foundation that needs to be tested and strengthened through practical work, feedback and continued learning.</div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="contact-panel reveal">
+          <div>
+            <div class="eyebrow">06 / Contact</div>
+            <h2>Let’s connect.</h2>
+            <p>I’m interested in learning from industry professionals and exploring opportunities to apply my logistics and supply chain knowledge in a practical setting.</p>
+          </div>
+          <div class="contact-links">
+            <a href="mailto:trinhquoccuong090@gmail.com">trinhquoccuong090@gmail.com ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner"><span>© <span id="year"></span> Cuong Trinh</span><span>Logistics · Supply Chain · Continuous Improvement</span></div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navlinks = document.getElementById('navlinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navlinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.textContent = open ? '×' : '☰';
+    });
+    navlinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navlinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
